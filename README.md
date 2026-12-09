@@ -27,6 +27,9 @@ All amounts are represented in piasters.
 4. Demonstrate a Greedy counterexample.
 5. Compare experimental running times.
 6. Visualize performance using a graph.
+7. Limited coin stock: DP never uses more coins than the machine holds,
+   and prints "Exact change only!" when change cannot be given.
+8. Visualize the DP table filling step by step for a small amount.
 
 ## Counterexample
 
@@ -39,6 +42,15 @@ Greedy Solution: [4, 1, 1]
 Dynamic Programming Solution: [3, 3]
 
 Greedy uses 3 coins, while DP uses only 2.
+
+## Limited Stock (limited_stock.py)
+
+The machine holds a fixed number of each coin (`STOCK` in main.py).
+
+dp[j][v] = minimum coins to make v using the first j coin types,
+with each type used at most stock[coin] times.
+
+Time: O(A * n * S), Space: O(A * n)  (S = max stock of one coin)
 
 ## Time Complexity
 
